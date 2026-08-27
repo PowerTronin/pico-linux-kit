@@ -1,0 +1,19 @@
+[project]
+name = "pico-linux-kit"
+version = "0.1.0"
+description = "Local MCP and CLI toolkit for Linux development with Pico headsets."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "PowerTronin" }]
+license = "GPL-3.0-or-later"
+dependencies = [
+    "mcp>=1.2.0,<2",
+]
+
+[project.scripts]
+pico-kit = "pico_linux_kit.cli:main"
+pico-linux-kit-mcp = "pico_linux_kit.mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.8.0,<0.9.0"]
+build-backend = "uv_build"

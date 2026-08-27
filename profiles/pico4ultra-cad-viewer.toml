@@ -1,0 +1,22 @@
+name = "pico4ultra-cad-viewer"
+description = "Godot OpenXR CAD viewer for Pico 4 Ultra"
+package = "org.androeed.picocadviewer"
+apk = "/home/kaliuser/projects/androeed/pico4ultra/build/pico-cad-viewer.apk"
+
+[device]
+preferred_model = "Pico 4 Ultra"
+
+[launch]
+method = "monkey"
+blocked_activity_hint = "com.picovr.systemext/com.pvr.vrdisplay.HandDialogActivity"
+
+[log_filters]
+godot_openxr = "Godot|godot|OpenXR|Pico XRRuntime|PxrMetric|picocadviewer|FATAL|SIGSEGV|AndroidRuntime"
+controller = "Controller status|Controller input|profile_changed|primary|stick"
+activity = "ResumedActivity|mFocusedApp|GodotApp|HandDialog|isSleeping|picocadviewer"
+
+[expectations]
+renderer = "OpenGL API"
+runtime = "Pico XRRuntime"
+fps = "FPS=90/90"
+controller_profile = "/interaction_profiles/bytedance/pico4s_controller"
